@@ -174,7 +174,14 @@ local function chase(self, entity, sameTileMelee, keepLineOfSight)
 			targetLocationX, targetLocationY = entity.lastKnownTargetLocation.x, entity.lastKnownTargetLocation.y
 		end
 	end
-	if entity.investigateLocation and (not entity.targetEntity or onlyGoingToLastKnownLocation) then
+	local investigateInsteadOfSeekTarget
+	if
+		entity.investigateLocation and entity.lastKnownTargetLocation and
+		entity.investigateLocation.timeoutTimer < (entity.lastKnownTargetLocation.infoAge or 0)
+	then
+		investigateInsteadOfSeekTarget = true
+	end
+	if entity.investigateLocation and (not entity.targetEntity or onlyGoingToLastKnownLocation and investigateInsteadOfSeekTarget) then
 		investigating = true
 		local overrideLocation =
 			entity.investigateLocation.eventData and
@@ -680,6 +687,7 @@ function game:tryInvestigateEvent(entity, eventData, visible, audible)
 			x = eventData.x,
 			y = eventData.y,
 			eventData = eventData,
+			checkingFor = eventData.type == "enemyAlert" and eventData.spottedEntity,
 			timeoutTimer = 0
 		}
 	end

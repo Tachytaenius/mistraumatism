@@ -54,7 +54,7 @@ local function handleSettings()
 	settings.graphics.fullscreen = love.window.getFullscreen()
 	local shouldRemakeWindow
 	local shouldRemakeEndCanvasses
-	local settingChanged = not not prevFullscreen == not not settings.graphics.fullscreen
+	local settingChanged = not not prevFullscreen ~= not not settings.graphics.fullscreen
 	local largest = util.getLargestAllowableCanvasScale(game:getCanvasSize())
 	local initialCanvasScale = settings.graphics.canvasScale
 	if initialCanvasScale > largest then

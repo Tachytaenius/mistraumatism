@@ -411,7 +411,9 @@ function game:updateEntitiesAndProjectiles()
 				local wasAlert = eventData.type == "enemyAlert"
 				local wasAlertFromFriendlyAboutDeadNonFriendly = wasAlert and wasFromFriendly and eventData.spottedEntity.dead
 
-				if wasFromDeadNonFriendly or wasAlertFromFriendlyAboutDeadNonFriendly then
+				local canSeeCheckedForEntity = entity.investigateLocation.checkingFor and self:entityCanSeeEntity(entity, entity.investigateLocation.checkingFor) -- Prevent groups going back to where the player was first seen when the player goes out of view
+
+				if wasFromDeadNonFriendly or wasAlertFromFriendlyAboutDeadNonFriendly or canSeeCheckedForEntity then
 					entity.investigateLocation = nil
 				end
 			end
@@ -481,7 +483,7 @@ function game:updateEntitiesAndProjectiles()
 					y = entity.targetEntity.y
 				}
 			end
-			if not self:getTeamRelation(entity.team, entity.targetEntity.team) == "enemy" then
+			if self:getTeamRelation(entity.team, entity.targetEntity.team) ~= "enemy" then
 				entity.targetEntity = nil
 				entity.lastKnownTargetLocation = nil
 			end
@@ -553,6 +555,11 @@ function game:updateEntitiesAndProjectiles()
 			end
 		end
 	    ::continue::
+	end
+	for _, entity in ipairs(state.entities) do
+		if entity.lastKnownTargetLocation then
+			entity.lastKnownTargetLocation.infoAge = (entity.lastKnownTargetLocation.infoAge or 0) + 1
+		end
 	end
 	state.preMoveImpedingEntityLocations = self:getImpedingEntityLocations() -- Cleared after move is processed
 	-- AI actions (player input already happened)
