@@ -1092,9 +1092,11 @@ function game:drawFramebufferGameplay(framebuffer) -- After this function comple
 					local durability = info and info.durability or 0
 					local wear = item.armourWear or 0
 					local damageMultiplier = self:getDefenceMultiplier(defence)
-					drawStringFramebuffer(statusX + 1, statusY + 3 + yShift, defence .. " def∙" .. math.floor(damageMultiplier * 100 + 0.5) .. "% dmg", "lightGrey", "black")
-					if not item.itemType.noArmourWear then
-						drawStringFramebuffer(statusX + 1, statusY + 4 + yShift, "Wear: " .. wear .. "/" .. durability, "lightGrey", "black")
+					if not item.itemType.noArmourDetails then
+						drawStringFramebuffer(statusX + 1, statusY + 3 + yShift, defence .. " def∙" .. math.floor(damageMultiplier * 100 + 0.5) .. "% dmg", "lightGrey", "black")
+						if not item.itemType.noArmourWear then
+							drawStringFramebuffer(statusX + 1, statusY + 4 + yShift, "Wear: " .. wear .. "/" .. durability, "lightGrey", "black")
+						end
 					end
 				elseif itemType.isGun then
 					local gunStatus

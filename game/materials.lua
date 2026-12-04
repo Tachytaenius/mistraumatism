@@ -64,7 +64,8 @@ function game:loadMaterials()
 		addMaterial("gold", "gold", "yellow", "solid"),
 		addMaterial("copper", "copper", "darkYellow", "solid"),
 		addMaterial("brass", "brass", "yellow", "solid"),
-		addMaterial("aluminium", "aluminium", "lightGrey", "solid")
+		addMaterial("aluminium", "aluminium", "lightGrey", "solid"),
+		addMaterial("silver", "silver", "white", "solid")
 	)
 
 	addMaterial("concrete", "concrete", "lightGrey", "solid")
@@ -144,7 +145,8 @@ function game:loadMaterials()
 		addMaterial("palm", "palm", "darkYellow", "solid"),
 		addMaterial("elder", "elder", "darkYellow", "solid"),
 		addMaterial("oak", "oak", "darkYellow", "solid"),
-		addMaterial("appleWood", "apple wood", "darkYellow", "solid")
+		addMaterial("appleWood", "apple wood", "darkYellow", "solid"),
+		addMaterial("willow", "willow", "darkYellow", "solid")
 	)
 	local leaves = {
 		addMaterial("elderLeaf", "elder leaf", "darkGreen", "solid"),

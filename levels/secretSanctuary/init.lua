@@ -52,7 +52,8 @@ function info:createLevel() -- name should be the name of the directory containi
 		[0x33] = "wall",
 		[0x44] = "floor",
 		[0x45] = "ornateFloor",
-		[0x55] = "glassWindow"
+		[0x55] = "glassWindow",
+		[0x66] = "diningTable"
 	}
 	local materials = {
 		[0x00] = "granite",
@@ -71,6 +72,7 @@ function info:createLevel() -- name should be the name of the directory containi
 		elseif value == 0x24 then
 			self:placeItem(x, y, "ornateChair", "oak")
 			self:placeItem(x + 1, y, "ornateTable", "oak")
+			self:placeItem(x + 1, y, "ring", "elder")
 			self:placeItem(x + 2, y, "ornateChair", "oak")
 			self:placeItem(x, y + 1, "chest", "oak")
 			self:placeItem(x, y + 2, "kitchenSurface", "granite")
@@ -87,14 +89,47 @@ function info:createLevel() -- name should be the name of the directory containi
 			self:placeItem(x, y + 2, "bathroomSink", "porcelain")
 			self:placeItem(x, y, "bathtub", "porcelain")
 		elseif value == 0x26 then
-
+			self:placeItem(x + 1, y + 1, "ornateChair", "oak")
+			self:placeItem(x + 1, y + 3, "ornateChair", "oak")
+			self:placeItem(x + 5, y + 1, "ornateChair", "oak")
+			self:placeItem(x + 5, y + 3, "ornateChair", "oak")
+			self:placeItem(x + 3, y + 2, "vase", "porcelain")
+			self:placeItem(x + 3, y + 2, "flower", "rose")
+			self:placeItem(x + 3, y + 2, "flower", "rose")
+			self:placeItem(x + 3, y + 2, "flower", "bluebell")
+			self:placeItem(x + 3, y + 2, "flower", "bluebell")
+			self:placeItem(x + 3, y + 2, "flower", "daisy")
+			self:placeItem(x + 7, y, "wallCabinet", "oak")
+			self:placeItem(x + 7, y + 1, "wallCabinet", "oak")
+			self:placeItem(x + 7, y + 2, "chest", "oak")
+			self:placeItem(x + 7, y + 2, "bracelet", "silver")
 		elseif value == 0x27 then
-			
+			self:placeItem(x, y + 4, "bookshelf", "oak")
+			self:placeItem(x + 1, y + 4, "bookshelf", "oak")
+			self:placeItem(x + 2, y + 4, "bookshelf", "oak")
+			self:placeItem(x + 3, y + 4, "bookshelf", "oak")
+			self:placeItem(x, y, "ornateChair", "oak")
+			self:placeItem(x, y + 1, "ornateTable", "oak")
+			self:placeItem(x, y + 2, "ornateChair", "oak")
+			self:placeItem(x + 1, y, "chest", "oak")
+			self:placeItem(x + 3, y, "chest", "oak")
+			for _=1, 20 do
+				self:placeItem(x + 3, y, "sheet", "paper")
+			end
+			self:placeItem(x + 3, y + 1, "chest", "oak")
+			for _=1, 5 do
+				self:placeItem(x + 3, y + 1, "pencil", "appleWood")
+			end
+			for _=1, 2 do
+				self:placeItem(x + 3, y + 1, "pen", "aluminium")
+			end
 		elseif value == 0x28 then
 			self:placeItem(x, y, "bedsideTable", "oak")
 			bedsideX, bedsideY = x, y
 			self:placeItem(x + 1, y, "bed", "oak")
 			self:placeItem(x + 2, y, "wardrobe", "oak")
+		elseif value == 0x29 then
+			self:placeNote(x, y, "You're completely safe now. I would say something\nlike \"well done\" but, really you shouldn't've had to\ngo through all of that. I'm just glad you're here\nnow. Sleep whenever you wish─this is your home!\nPS: Check out the strange stone to the right outside\nthe front door. Bring your best magic!\n", true)
 		elseif value == 0x33 then
 			self:placeCritter(x, y, "greySquirrel")
 		elseif value == 0x44 then

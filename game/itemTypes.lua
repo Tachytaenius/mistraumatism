@@ -763,7 +763,25 @@ function game:loadItemTypes()
 		displayName = "note",
 		interactable = true,
 		swapColours = true,
-		interactionType = state.interactionTypes.readable
+		interactionType = state.interactionTypes.readable,
+		stackable = true,
+		maxStackSize = 12
+	}
+	itemTypes.sheet = {
+		tile = "■",
+		displayName = "sheet",
+		stackable = true,
+		maxStackSize = 12
+	}
+	itemTypes.pen = {
+		tile = "/",
+		displayName = "pen"
+	}
+	itemTypes.pencil = {
+		tile = "|",
+		displayName = "pencil",
+		stackable = true,
+		maxStackSize = 3
 	}
 
 	itemTypes.flower = {
@@ -1090,6 +1108,12 @@ function game:loadItemTypes()
 		interactable = true,
 		interactionType = state.interactionTypes.observable
 	}
+	itemTypes.bookshelf = {
+		tile = "≡",
+		displayName = "bookshelf",
+		swapColours = true,
+		noPickUp = true
+	}
 	itemTypes.leverBook = {
 		tile = "∞",
 		activeTile = "φ",
@@ -1265,7 +1289,7 @@ function game:loadItemTypes()
 	itemTypes.cruelMitre = {
 		tile = "♀",
 		wearable = true,
-		noArmourWear = true,
+		noArmourDetails = true,
 		displayName = "caustic mitre", -- Also thought of using vicious
 		psychicDamageIfInInventory = 4
 	}
@@ -1325,6 +1349,24 @@ function game:loadItemTypes()
 	itemTypes.choppingBoard = {
 		tile = "■",
 		displayName = "cutting board"
+	}
+
+	itemTypes.ring = {
+		tile = "°",
+		displayName = "ring",
+		wearable = true,
+		noArmourDetails = true
+	}
+	itemTypes.bracelet = {
+		tile = "o",
+		displayName = "bracelet",
+		wearable = true,
+		noArmourDetails = true
+	}
+
+	itemTypes.vase = {
+		tile = "o",
+		displayName = "vase"
 	}
 
 	self:validateItemTypes()
