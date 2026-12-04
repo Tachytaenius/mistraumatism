@@ -1283,7 +1283,7 @@ function game:loadActionTypes()
 				self.autoOpenDoorHackTriedThisTick = true
 				local silent = not not self.autoOpenDoorHackTimer
 				if
-					tile.doorData and not tile.doorData.open
+					tile and tile.doorData and not tile.doorData.open
 					and self:canCreatureOpenDoor(player, tile.doorData.entity, silent)
 					and self:getWalkable(player.x + ox, player.y + oy, true, player.creatureType.flying)
 				then
