@@ -209,7 +209,7 @@ function game:checkHorrifiedMusic()
 	if self.state.seePlayerMusicEntity then
 		return
 	end
-	if self.music and self.music:isPlaying() then
+	if self.music and self.music:isPlaying() and not self.musicFadeoutTimer then
 		return
 	end
 	self.horrorMusicName = self.state.horrifiedMusicName or "splintered-murk"

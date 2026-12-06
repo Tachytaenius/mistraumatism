@@ -1289,8 +1289,9 @@ function game:loadItemTypes()
 	itemTypes.cruelMitre = {
 		tile = "♀",
 		wearable = true,
+		noArmourWear = true,
 		noArmourDetails = true,
-		displayName = "caustic mitre", -- Also thought of using vicious
+		displayName = "cruel mitre",
 		psychicDamageIfInInventory = 4
 	}
 

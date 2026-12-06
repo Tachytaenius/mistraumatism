@@ -37,15 +37,17 @@ function game:playSound(name)
 	self.soundSources[name]:play()
 end
 
-function game:stopMusic()
+function game:stopMusic(keepMusicAfterFadeout)
 	if self.music then
 		self.music:stop()
 	end
 	self.music = nil
 	self.musicName = nil
-	self.musicAfterFadeout = nil
-	self.musicFadeoutEnd = nil
-	self.musicFadeoutTimer = nil
+	if not keepMusicAfterFadeout then
+		self.musicAfterFadeout = nil
+		self.musicFadeoutEnd = nil
+		self.musicFadeoutTimer = nil
+	end
 end
 
 function game:setMusic(name, forceFadeoutEnd, noLoop)
@@ -110,11 +112,14 @@ function game:handleMusicFade(dt)
 	end
 	self.musicFadeoutTimer = self.musicFadeoutTimer + dt
 	if self.musicFadeoutTimer >= self.musicFadeoutEnd then
-		self:stopMusic()
+		self:stopMusic(true)
 		if self.musicAfterFadeout then
-			self:setMusic(self.musicAfterFadeout, false, not self.loopingAfterFadeout)
+			local m = self.musicAfterFadeout
+			local l = self.loopingAfterFadeout
 			self.musicAfterFadeout = nil
 			self.loopingAfterFadeout = nil
+			self.musicFadeoutTimer = nil
+			self:setMusic(m, false, not l)
 		end
 		return
 	end

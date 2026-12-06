@@ -113,7 +113,7 @@ function info:createLevel()
 			if not self.state.player then
 				return
 			end
-			self:announce("You fall into the water.", "darkBlue")
+			self:announce("You fall into the water and a hatch closes above you.", "darkBlue")
 			self:setCurrentSwimInfo(self.state.player)
 		end
 	}
