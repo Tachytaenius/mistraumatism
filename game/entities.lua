@@ -214,7 +214,9 @@ function game:checkHorrifiedMusic()
 	end
 	self.horrorMusicName = self.state.horrifiedMusicName or "splintered-murk"
 	self:setMusic(self.horrorMusicName)
-	self.music:setVolume(0)
+	if self.music then
+		self.music:setVolume(0)
+	end
 	self.horrorMusicFadeInTimer = 0
 	self.horrorMusicFadeInTimerLength = self.horrorMusicFadeInTimerLength or 5
 end

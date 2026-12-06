@@ -112,8 +112,10 @@ function game:handleMusicFade(dt)
 	end
 	self.musicFadeoutTimer = self.musicFadeoutTimer + dt
 	if self.musicFadeoutTimer >= self.musicFadeoutEnd then
-		self:stopMusic(true)
-		if self.musicAfterFadeout then
+		if not self.musicAfterFadeout then
+			self:stopMusic()
+		else
+			self:stopMusic(true)
 			local m = self.musicAfterFadeout
 			local l = self.loopingAfterFadeout
 			self.musicAfterFadeout = nil
