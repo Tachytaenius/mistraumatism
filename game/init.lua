@@ -124,7 +124,7 @@ function game:init(args)
 	self:loadSounds()
 
 	-- TEMP, change as needed
-	local skipIntro, startLevelName, noPlayer, skipTitle, playerCreatureType, jumpToEnd
+	local skipIntro, startLevelName, noPlayer, skipTitle, playerCreatureType, jumpToEnd, credits, ret
 	local playerCreatureTypeFromArg, playerCreatureTypeFromAltMode = false, true
 	for _, arg in ipairs(args) do
 		if arg == "--skipIntro" then
@@ -135,6 +135,11 @@ function game:init(args)
 			noPlayer = true
 		elseif arg == "--jumpToEnd" then
 			jumpToEnd = true
+		elseif arg == "--credits" then
+			self:toCredits()
+			ret = true
+		elseif arg == "--debugTools" then
+			self.debugTools = true
 		end
 		local startLevelArg = "^--startLevel="
 		if arg:match(startLevelArg) then
@@ -158,6 +163,7 @@ function game:init(args)
 			noPlayer = noPlayer,
 			playerCreatureType = playerCreatureType
 		})
+		startLevelName = nil
 		if haveFadein then
 			self.state.startLevelTimer = consts.startLevelTimerLength
 		end
@@ -321,11 +327,15 @@ function game:init(args)
 		self.wasCursorHeld = nil
 
 		self:stopMusic()
-		self:resetAllSoundEffects()
+		self:resetAllSound()
 		self.mode = "title"
 		self:initTitle(exitTitle)
 	end
 	self.enterTitleFunction = makeTitle
+
+	if ret then
+		return
+	end
 
 	if skipTitle then
 		exitTitle()

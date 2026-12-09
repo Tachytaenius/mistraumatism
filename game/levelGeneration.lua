@@ -419,7 +419,8 @@ function game:allowLevelAccess(levelName)
 end
 
 function game:generateLevel(parameters)
-	local info = require("levels." .. parameters.levelName)
+	local info = love.filesystem.load("levels/" .. parameters.levelName .. "/init.lua")()
+	self.state.levelName = parameters.levelName
 
 	self:allowLevelAccess(parameters.levelName)
 

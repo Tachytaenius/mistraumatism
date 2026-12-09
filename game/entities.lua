@@ -90,6 +90,10 @@ end
 
 function game:flushEntityRemoval()
 	local state = self.state
+	if not state.entitiesToRemove then
+		state.entitiesToRemove = {} -- New list
+		return
+	end
 	local i = 1
 	while i <= #state.entities do
 		local entity = state.entities[i]

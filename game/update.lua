@@ -30,6 +30,7 @@ end
 function game:realtimeUpdate(dt)
 	local state = self.state
 
+	self:pauseOrResumeAudioFromMenu()
 	self:handleMusicFade(dt) -- Doesn't do anything if music is paused (like when in menu)
 	self:applySoundVolumeMultipliers() -- Master volume is handled by love.audio.setVolume
 
@@ -37,7 +38,7 @@ function game:realtimeUpdate(dt)
 
 	if self.mode ~= "menu" then
 		if commands.checkCommand("menu") then
-			self:initMenu()
+			self:initMenu("mainMenu")
 			-- self:updateMenu(dt)
 			return
 		end
@@ -357,14 +358,15 @@ function game:startLevelChange(levelName)
 	self:setCursor()
 end
 
-function game:changeLevel(levelName, noReset)
+function game:changeLevel(levelName, noReset, forcePlayerPos)
 	local state = self.state
 	self:handleEventsQueue()
 	self:prepareForLevel()
 	local levelGenerationResult = self:generateLevel({levelName = levelName})
 	if state.player then
-		state.player.x = levelGenerationResult.spawnX
-		state.player.y = levelGenerationResult.spawnY
+		local t = forcePlayerPos or levelGenerationResult
+		state.player.x = t.spawnX
+		state.player.y = t.spawnY
 	end
 	state.entities[#state.entities+1] = state.player
 	state.entities.creatures[#state.entities.creatures+1] = state.player

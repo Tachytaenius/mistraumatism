@@ -1,6 +1,6 @@
 local util = require("util")
 
-local levelName = (...):gsub("^levels.", "")
+local levelName = "patriarchalCesspool"
 
 local info = {}
 

@@ -7,6 +7,10 @@ local consts = require("consts")
 local game = {}
 
 function game:popSubmenuAllowed()
+	local cur = self.menuInfo.submenuStack[#self.menuInfo.submenuStack]
+	if cur and cur.noPop then
+		return false
+	end
 	return true
 end
 
@@ -29,9 +33,21 @@ function game:pushSubmenu(name)
 		table.insert(new, {
 			displayName = "Exit Menu",
 			onSelect = function()
-				self:exitMenu()
+				if self.menuInfo.exitToStackEntry then
+					self.menuInfo.submenuStack = {self.menuInfo.exitToStackEntry}
+				else
+					self:exitMenu()
+				end
 			end
 		})
+		if self.debugTools then
+			table.insert(new, {
+				displayName = "Debug Tools",
+				onSelect = function()
+					self:pushSubmenu("debug")
+				end
+			})
+		end
 		table.insert(new, {
 			displayName = "Settings",
 			onSelect = function()
@@ -223,6 +239,10 @@ function game:pushSubmenu(name)
 		new.isBar = true
 		new.drawNext = true
 		new.popOnConfirmWithoutEntry = true
+	elseif name == "info" then
+		new.drawType = "info"
+		new.drawNext = true
+		new.popOnConfirmWithoutEntry = true
 	elseif name == "font" then
 		new.title = "Font"
 		new.needsScroll = true
@@ -274,6 +294,34 @@ function game:pushSubmenu(name)
 				end
 			})
 		end
+	elseif name == "debug" then
+		new.title = "Debug Tools"
+		table.insert(new, {
+			displayName = "Back",
+			onSelect = function()
+				self:popSubmenu()
+			end
+		})
+		table.insert(new, {
+			displayName = "Reload level (keep player pos)",
+			onSelect = function()
+				local state = self.state
+				if not state then
+					return
+				end
+				local forcePos = state.player and {spawnX = state.player.x, spawnY = state.player.y}
+				self:forceDeselectCursorEntity()
+				self:changeLevel(state.levelName, false, forcePos)
+			end
+		})
+	elseif name == "credits" then
+		new.help = {"", " Select any option to open as a link.", ""}
+		new.noPop = true
+		new.makeMainMenuOnCommand = true
+		new.allowMusic = true
+		new.showSelectionPoints = true
+		new.title = "Credits"
+		self:initCreditsSubmenu(new)
 	else
 		error("Unknown submenu name " .. tostring(name))
 	end
@@ -281,16 +329,54 @@ function game:pushSubmenu(name)
 	return new
 end
 
-function game:initMenu()
-	self:pauseSound()
+function game:initCreditsSubmenu(new)
+	local lastOption
+	for line in love.filesystem.lines("credits-menu-info.txt") do
+		if #line == 0 then
+			goto continue
+		elseif line:sub(1, 1) == "#" then
+			goto continue
+		elseif line:sub(1, 1) == "\"" then
+			local text = line:match("^\" ?(.*)")
+			lastOption.displayName = lastOption.displayName .. "\n" .. text
+			lastOption.rows = (lastOption.rows or 1) + 1
+		elseif line:sub(1, 1) == ">" then
+			local text = line:match("^> ?(.*)")
+			lastOption = {
+				displayName = text
+			}
+			table.insert(new, lastOption)
+		elseif line:sub(1, 1) == "@" then
+			local text = line:match("^@ ?(.*)")
+			function lastOption.onSelect()
+				love.system.openURL(text)
+			end
+		elseif line:sub(1, 1) == "-" then
+			local text = line:match("^- ?(.*)")
+			lastOption.displayName = lastOption.displayName .. "\n" .. text
+			lastOption.rows = (lastOption.rows or 1) + 1
+		elseif line:sub(1, 1) == "?" then
+			local text = line:match("^%? ?(.*)")
+			lastOption.infoText = (lastOption.infoText and lastOption.infoText .. "\n" or "") .. text
+			local option = lastOption
+			function lastOption.onSelect()
+				local info = self:pushSubmenu("info")
+				info.allowMusic = true
+				info.text = option.infoText
+			end
+		end
+	    ::continue::
+	end
+end
 
+function game:initMenu(firstMenu)
 	self.menuInfo = {
 		oldMode = self.mode,
 		submenuStack = {}
 	}
 	self.mode = "menu"
 
-	self:pushSubmenu("mainMenu")
+	self:pushSubmenu(firstMenu)
 
 	local controlsList = {}
 	local group
@@ -309,7 +395,6 @@ function game:initMenu()
 end
 
 function game:exitMenu()
-	self:resumeSound()
 	self.mode = self.menuInfo.oldMode
 	self.menuInfo = nil
 end
@@ -336,6 +421,15 @@ function game:updateMenuScroll()
 	end
 end
 
+function game:pauseOrResumeAudioFromMenu()
+	local allow = not self.menuInfo or self.menuInfo and self.menuInfo.submenuStack[#self.menuInfo.submenuStack].allowMusic
+	if allow then
+		self:resumeSound()
+	else
+		self:pauseSound()
+	end
+end
+
 function game:updateMenu(dt)
 	if self.menuInfo.rebinding and self.menuInfo.rebindDone then
 		self.menuInfo.rebinding = false
@@ -346,7 +440,11 @@ function game:updateMenu(dt)
 	end
 
 	if commands.checkCommand("menu") then
-		if self:popSubmenuAllowed() then
+		local cur = self.menuInfo.submenuStack[#self.menuInfo.submenuStack]
+		if cur and cur.makeMainMenuOnCommand then
+			self:pushSubmenu("mainMenu")
+			return
+		elseif self:popSubmenuAllowed() then
 			return self:popSubmenu()
 		end
 	end
@@ -398,7 +496,7 @@ function game:updateMenu(dt)
 				self:popSubmenu()
 			end
 		elseif entry and entry.onSelect then
-			entry.onSelect()
+			entry:onSelect()
 		end
 	end
 end
@@ -474,13 +572,13 @@ function game:getMenuCursorY(override) -- Should match graphics
 
 	local lastReturnableY = y
 
-	for _ in ipairs(curSubmenu) do
+	for _, entry in ipairs(curSubmenu) do
 		remaining = remaining - 1
 		lastReturnableY = y
 		if remaining == 0 then
 			return y
 		end
-		y = y + 1
+		y = y + (entry.rows or 1)
 	end
 	y = y + 1
 

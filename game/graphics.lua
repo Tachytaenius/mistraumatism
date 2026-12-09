@@ -1908,14 +1908,30 @@ function game:drawFramebufferMenu(framebuffer)
 			elseif text then
 				drawStringFramebuffer(indent, y, text, colour, "black")
 			end
-			if selected then
+			if selected == "asPotential" then
+				drawStringFramebuffer(1, y, "∙", "darkGrey", "black")
+			elseif selected then
 				drawStringFramebuffer(1, y, "►", "white", "black")
 			end
 			y = y + 1
 			return true
 		end
 
-		if curSubmenu.drawType == "bar" then
+		if curSubmenu.drawType == "info" then
+			local width = 0
+			local lines = 0
+			for line in util.iterateLines(curSubmenu.text) do
+				width = math.max(width, utf8.len(line))
+				lines = lines + 1
+			end
+			width = width + 4
+			local height = lines + 4
+			local x = math.floor((self.framebufferWidth - width) / 2)
+			local y = math.floor((self.framebufferHeight - height) / 2)
+			box(x, y, width, height)
+
+			drawStringFramebuffer(x + 2, y + 2, curSubmenu.text, "white", "black")
+		elseif curSubmenu.drawType == "bar" then
 			local width = 9 + curSubmenu.barSteps
 			local height = 5
 			local x = math.floor((self.framebufferWidth - width) / 2)
@@ -1960,7 +1976,11 @@ function game:drawFramebufferMenu(framebuffer)
 			end
 
 			for i, entry in ipairs(curSubmenu) do
-				write(3, entry.displayName, "white", i == curSubmenu.cursorPos)
+				write(3, entry.displayName, "white", i == curSubmenu.cursorPos or curSubmenu.showSelectionPoints and "asPotential")
+				local rows = entry.rows or 1
+				for _=1, rows - 1 do
+					write()
+				end
 			end
 			write()
 

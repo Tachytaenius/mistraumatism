@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+
+sed -e "/^$\|^#/d" credits-menu-info.txt | sed -e "s/^[-\">@?] \?//g" | (
+	printf "(This file was auto-modified from a parsable format for an in-game menu.)\n\n" && cat
+) > credits-cleaned.txt

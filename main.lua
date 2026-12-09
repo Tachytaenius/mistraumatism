@@ -13,14 +13,22 @@ local settings = require("settings")
 local mouseHideTimer
 
 function love.load(args)
+	local quit = false
 	for _, arg in ipairs(args) do
 		if arg == "--help" then
 			print("Yes, you are loved :)")
+			print()
+			print("Wait, you want the args?")
+			print("--help, --version, --skipIntro, --skipTitle, --drawTickTimes, --noPlayer, --jumpToEnd, --credits, --debugTools, --startLevel=<levelName>, --playerCreatureType=<creatureTypeName>")
+			quit = true
 		elseif arg == "--version" then
 			print(version)
-			love.event.quit()
-			return
+			quit = true
 		end
+	end
+	if quit then
+		love.event.quit()
+		return
 	end
 	love.graphics.setDefaultFilter("nearest")
 	game.version = version

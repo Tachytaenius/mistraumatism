@@ -1,3 +1,5 @@
 makelove-build
-# (version.txt should not actually be left in the files after building)
+
+# (These should not actually be left in the files after building)
 version.txt
+credits-cleaned.txt

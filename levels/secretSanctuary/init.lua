@@ -1,8 +1,6 @@
--- Not accessible during normal gameplay
-
 local util = require("util")
 
-local levelName = (...):gsub("^levels.", "")
+local levelName = "secretSanctuary"
 
 local info = {}
 
@@ -125,6 +123,7 @@ function info:createLevel() -- name should be the name of the directory containi
 			end
 		elseif value == 0x28 then
 			self:placeItem(x, y, "bedsideTable", "oak")
+			self:placeItem(x, y, "healingRune", "slate")
 			bedsideX, bedsideY = x, y
 			self:placeItem(x + 1, y, "bed", "oak")
 			self:placeItem(x + 2, y, "wardrobe", "oak")

@@ -1,5 +1,3 @@
-local levelName = (...):gsub("^levels.", "")
-
 local info = {}
 
 -- self is game instance

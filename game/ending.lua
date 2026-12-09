@@ -59,6 +59,9 @@ function game:toCredits()
 			self.textInfo.timer = self.textInfo.timer + dt
 		end
 	}
+
+	self:initMenu("credits")
+	self.menuInfo.exitToStackEntry = self.menuInfo.submenuStack[1]
 end
 
 function game:checkForGameFinished()

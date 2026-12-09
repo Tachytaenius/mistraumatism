@@ -11,7 +11,7 @@ return {
 		paletteName = "natural.png"
 	},
 	general = {
-		fastForward = false,
+		fastForward = true,
 		vsync = true,
 		keySinglePressTimerLength = 0.25,
 		keyRepeatTimerLength = 0.05,

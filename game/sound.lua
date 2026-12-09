@@ -129,6 +129,10 @@ function game:handleMusicFade(dt)
 end
 
 function game:pauseSound()
+	if self.pausedSources then
+		-- Assume still paused
+		return
+	end
 	-- self.pausedSources = {}
 	-- for _, source in pairs(self.allSources)	do
 	-- 	if source:isPlaying() then
@@ -140,6 +144,9 @@ function game:pauseSound()
 end
 
 function game:resumeSound()
+	if not self.pausedSources then
+		return
+	end
 	-- for _, source in ipairs(self.pausedSources) do
 	-- 	source:play()
 	-- end
@@ -148,7 +155,7 @@ function game:resumeSound()
 	self.pausedSources = nil
 end
 
-function game:resetAllSoundEffects()
+function game:resetAllSound()
 	self.pausedSources = nil
 	for _, source in ipairs(self.soundSources) do
 		source:stop()

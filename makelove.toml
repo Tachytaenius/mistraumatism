@@ -11,17 +11,21 @@ love_files = [
     "-./readme.txt",
     "-./love_license.txt",
     "-./makelove.toml",
-    "-./get-version"
+    "-./get-version",
+    "-./write-clean-credits"
 ]
 
 [archive_files]
 "license.txt" = "license.txt"
 "love_license.txt" = "love_license.txt"
+"credits-cleaned.txt" = "credits.txt"
+"version.txt" = "version.txt"
 
 [hooks]
 prebuild = [
     "rm -f version.txt",
-    "./get-version > version.txt"
+    "./get-version > version.txt",
+    "./write-clean-credits"
 ]
 postbuild = [
     "rm version.txt"

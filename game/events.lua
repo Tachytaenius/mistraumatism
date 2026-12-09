@@ -41,6 +41,9 @@ function game:handleEventsQueue()
 	local state = self.state
 	local builtUpEventsQueue = state.eventsQueue
 	state.eventsQueue = {} -- Accumulate anything for next tick
+	if not builtUpEventsQueue then
+		return
+	end
 	local player = state.player or state.playerBeforeRemoval
 	for _, eventData in ipairs(builtUpEventsQueue) do
 		local handledEntities = {}

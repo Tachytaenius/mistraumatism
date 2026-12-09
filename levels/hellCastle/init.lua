@@ -1,4 +1,4 @@
-local levelName = (...):gsub("^levels.", "")
+local levelName = "hellCastle"
 
 local info = {}
 
