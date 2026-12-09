@@ -23,10 +23,10 @@ love_files = [
 
 [hooks]
 prebuild = [
-    "rm -f version.txt",
     "./get-version > version.txt",
     "./write-clean-credits"
 ]
 postbuild = [
-    "rm version.txt"
+    "rm version.txt",
+    "rm credits-cleaned.txt"
 ]
