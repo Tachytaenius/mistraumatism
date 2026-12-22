@@ -1702,7 +1702,7 @@ function game:isEntityBleedingOut(entity)
 		blood = math.max(0, blood - bled)
 
 		if blood <= 0 then
-			return true, lostAnyBlood
+			return true, lostAnyBlood, "bleedingAmount", bleedingAmount
 		end
 
 		local healed
@@ -1713,9 +1713,21 @@ function game:isEntityBleedingOut(entity)
 		bleedingAmount = math.max(0, bleedingAmount - (healed or 0))
 
 		if bleedingAmount <= 0 then
-			return false, lostAnyBlood
+			return false, lostAnyBlood, "blood", blood
 		end
 	end
+end
+
+function game:fastForwardEntityBleedingAndPsychicDamage(entity)
+	-- NOTE: Doesn't place spatter
+	local _, _, varName, value = self:isEntityBleedingOut(entity)
+	if varName and value then
+		entity[varName] = value
+	end
+
+	entity.psychicDamage = 0
+	entity.psychicDamageTakenThisTick = 0
+	entity.noPsychicDamageTimer = 0
 end
 
 function game:mindAttackOtherEntity(source, target, amount)

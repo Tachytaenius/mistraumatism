@@ -686,11 +686,11 @@ function game:loadItemTypes()
 			projectileColour = "yellow",
 			spread = 0.5,
 			damage = 1,
-			bleedRateAdd = 1,
+			bleedRateAdd = 3,
 			-- instantBloodLoss = 0,
-			bulletCount = 8,
+			bulletCount = 2,
 			projectileSubtickMoveTimerLength = 128,
-			range = 6,
+			range = 3,
 			maxPierces = 1,
 			trailParticleInfo = {
 				{

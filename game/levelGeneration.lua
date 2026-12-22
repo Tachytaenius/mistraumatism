@@ -302,6 +302,17 @@ function game:checkForMagicBook()
 	return found
 end
 
+function game:removeAllBleedReductionHealItems()
+	local found = false
+	self:tickItems(function(item)
+		local slowsBleeding = item.itemType.healItemBleedRateSubtract == "all" or item.itemType.healItemBleedRateSubtract and item.itemType.healItemBleedRateSubtract > 0
+		if slowsBleeding then
+			return true
+		end
+	end)
+	return found
+end
+
 function game:initialiseMap(width, height)
 	local group = self:getAutotileGroupId()
 	local state = self.state

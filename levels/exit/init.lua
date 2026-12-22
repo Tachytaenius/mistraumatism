@@ -36,11 +36,26 @@ function info:createLevel() -- name should be the name of the directory containi
 	local ceilingMessage = self:newTileMessage("There is a skyward hole in the cavern ceiling above\nyou. The sunlight sifts down and glints at you\nagainst the dust.", "white")
 	local exitDoorX, exitDoorY
 	local function decodeExtra(x, y, r, g, value, a)
-		-- NOTE: There are intentionally no healing items in this level!!
-		-- So that if you're bleeding out the game just doesn't let you escape. Less cases to deal with, so it's easier
-
 		if value == 0x44 then
 			self:placeTileMessage(x, y, ceilingMessage)
+		elseif value == 0x54 then
+			local enemy = self:placeMonster(x, y, "human", "plasmathrower", "superPolymer")
+
+			local armour = self:newItemData({
+				itemTypeName = "tacticalArmour",
+				material = "superPolymer"
+			})
+			enemy.currentWornItem = armour
+
+			local gun = self:getHeldItem(enemy)
+			gun.storedEnergy = gun.itemType.maxEnergy
+			gun.chargeState = "fromBattery"
+			local cell = self:newItemData({
+				itemTypeName = "plasmaEnergyCell",
+				material = "polymer"
+			})
+			gun.insertedMagazine = cell
+			cell.storedEnergy = math.max(0, cell.itemType.maxEnergy - gun.storedEnergy)
 		elseif value == 0x55 then
 			self:placeMonster(x, y, "hellNoble")
 		elseif value == 0x56 then
@@ -80,9 +95,6 @@ function info:createLevel() -- name should be the name of the directory containi
 			-- end
 		elseif value == 0xe2 then
 			-- self:placeItem(x, y, "largeMedkit", "plasticGreen")
-		elseif value == 0xe3 then
-			self:placeItem(x, y, "tacticalArmour", "hyperPolymer")
-			self:placeItem(x - 1, y, "combatKnife", "steel")
 		elseif value == 0xe4 then
 			self:placeItem(x, y, "rocketLauncher", "polymer")
 		elseif value == 0xe5 then
@@ -90,7 +102,25 @@ function info:createLevel() -- name should be the name of the directory containi
 				self:placeItem(x, y, "rocket", "plasticBrown")
 			end
 		elseif value == 0xe6 then
-			self:placeItem(x, y, "autoShotgun", "polymer")
+			local gun = self:placeItem(x, y, "autoShotgun", "polymer")
+
+			local ammoType = "buckshotShell"
+			local ammoMaterial = "plasticRed"
+			for i = 1, gun.itemType.magazineCapacity do
+				gun.magazineDataList[1][i] = self:newItemData({
+					itemTypeName = ammoType,
+					material = ammoMaterial
+				})
+			end
+
+			local ammoType = "slugShell"
+			local ammoMaterial = "plasticGreen"
+			for i = 1, gun.itemType.magazineCapacity do
+				gun.magazineDataList[2][i] = self:newItemData({
+					itemTypeName = ammoType,
+					material = ammoMaterial
+				})
+			end
 		elseif value == 0xe7 then
 			for _=1, 4 do
 				self:placeItem(x, y, "buckshotShell", "plasticRed")
@@ -108,9 +138,7 @@ function info:createLevel() -- name should be the name of the directory containi
 		elseif value == 0xec then
 			self:placeItem(x, y, "altar", "granite")
 		elseif value == 0xed then
-			for _=1, 2 do
-				self:placeItem(x, y, "thrownGrenade", "plasticGreen")
-			end
+			self:placeItem(x, y, "thrownGrenade", "plasticGreen")
 		elseif value == 0xfe then
 			self:addSpatter(x, y, "glass", generator:random(1, 7))
 		elseif value == 0xff then
@@ -185,7 +213,7 @@ function info:createLevel() -- name should be the name of the directory containi
 		self:fadeMusicOut(5)
 		local bleedingOut, willLoseBlood = self:isEntityBleedingOut(self.state.player)
 		if bleedingOut then
-			self:announce("Something is different, but you can't know what.", "white")
+			self:announce("Something is different, but you won't know what.", "white")
 		else
 			self:announce("Something feels different...", "white")
 			openExit()
@@ -196,6 +224,10 @@ function info:createLevel() -- name should be the name of the directory containi
 		spawnX = spawnX,
 		spawnY = spawnY,
 		postLevelGen = function()
+			-- NOTE: There are intentionally no healing items in this level!!
+			-- So that if you're bleeding out the game just doesn't let you escape. Less cases to deal with, so it's easier
+			self:removeAllBleedReductionHealItems()
+
 			if self.music then
 				-- Fade out any horrified music
 				self:fadeMusicOut(2)

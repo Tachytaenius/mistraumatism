@@ -18,18 +18,18 @@
 " ---
 "
 
+> Two fonts are by Azoth. Huge thanks!
+@ https://gitlab.com/zeddy1267/azoth-acorn-collection
+
+> Two more fonts are by Adam Milazzo.
+@ https://www.adammil.net/blog/v127_Square_CP437_fonts.html
+
 > One font is by Kelora on the Dwarf Fortress wiki.
 @ https://dwarffortresswiki.org/index.php/File:Kelora_16x16_diagonal-clouds.png
 
 > Another is the original one from Dwarf Fortress.
 ? Its wiki says that the exact origin
 ? of the font is unknown.
-
-> And another is by Azoth. Huge thanks!
-@ https://gitlab.com/zeddy1267/azoth-acorn-collection
-
-> Two more fonts are by Adam Milazzo.
-@ https://www.adammil.net/blog/v127_Square_CP437_fonts.html
 
 "
 " ---

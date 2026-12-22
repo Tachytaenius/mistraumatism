@@ -169,6 +169,9 @@ function game:finishEnding()
 	if self.afterEndingSequence == "secret" then
 		self.mode = "gameplay"
 		self:changeLevel(consts.secretLevelName)
+		if self.state.player then
+			self:fastForwardEntityBleedingAndPsychicDamage(self.state.player)
+		end
 	elseif self.afterEndingSequence == "credits" then
 		self:toCredits()
 	else
